@@ -1,7 +1,9 @@
 import {
   Component,
+  effect,
   inject,
-  signal
+  signal,
+  untracked
 } from '@angular/core';
 
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -31,6 +33,7 @@ import {
   Technology
 } from '../../../../core/models/technology.model';
 
+import { LanguageService } from '../../../../core/services/language.service';
 import { ProjectService } from '../../../../core/services/project.service';
 import {
   TechnologyService
@@ -436,6 +439,7 @@ export class ProjectsComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly translate = inject(TranslateService);
+  private readonly language = inject(LanguageService);
 
   private readonly pageSize = 9;
 
@@ -455,13 +459,6 @@ export class ProjectsComponent {
   readonly technologyId = signal<string | null>(null);
 
   constructor() {
-    this.technologyService
-      .getPublicTechnologies()
-      .subscribe({
-        next: technologies => this.technologies.set(technologies),
-        error: () => this.technologies.set([])
-      });
-
     this.route.queryParamMap
       .pipe(takeUntilDestroyed())
       .subscribe(params => {
@@ -480,6 +477,24 @@ export class ProjectsComponent {
         );
 
         this.loadProjects();
+      });
+
+    effect(() => {
+      this.language.current();
+
+      untracked(() => {
+        this.loadTechnologies();
+        this.loadProjects();
+      });
+    });
+  }
+
+  loadTechnologies(): void {
+    this.technologyService
+      .getPublicTechnologies()
+      .subscribe({
+        next: technologies => this.technologies.set(technologies),
+        error: () => this.technologies.set([])
       });
   }
 

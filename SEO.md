@@ -240,23 +240,91 @@ Le `|| true` évite qu'une indisponibilité temporaire d'IndexNow fasse
 
 1. Ouvrez <https://search.google.com/search-console>.
 2. **Ajouter une propriété**.
-   - Recommandé : type **Préfixe d'URL** avec
-     `https://www.abdelkadersniha.tn/`.
-   - Alternative : type **Domaine** avec `abdelkadersniha.tn` (validation
-     par enregistrement DNS TXT).
-3. Validez la propriété :
-   - **DNS TXT** (recommandé, aucune modification du site), ou
-   - balise meta : copiez le code fourni dans
-     `src/index.html`, à l'emplacement indiqué
-     (`<!-- Vérification des moteurs de recherche -->`), puis
-     redéployez.
+   - Recommandé : type **Domaine** avec `abdelkadersniha.tn` (couvre
+     http/https et avec/sans `www`), validé par **DNS TXT**.
+   - Alternative : type **Préfixe d'URL** avec
+     `https://www.abdelkadersniha.tn/`, validé par **balise meta HTML**.
+3. Validez la propriété.
+
+   > Si Search Console affiche **« Vous êtes un propriétaire
+   > confirmé »** avec la méthode **« Fournisseur de nom de domaine »**
+   > et **« La validation a bien été effectuée »**, la propriété est
+   > déjà vérifiée : aucun enregistrement TXT n'est nécessaire. Le code
+   > `google-site-verification=…` n'apparaît que pour la méthode manuelle
+   > **Enregistrement TXT**.
+
+   **Domaine + DNS TXT (recommandé)**
+
+   - La zone DNS du domaine est hébergée chez **OVH**
+     (`dns1.tn.ovh.net` / `ns1.tn.ovh.net`).
+   - Dans Search Console : sélectionnez la propriété dans le menu en
+     haut à gauche, puis cliquez sur **Vérifier** (ou ⚙️
+     **Paramètres → Vérification de propriété → Enregistrement TXT**).
+     Google affiche une valeur du type
+     `google-site-verification=xxxxxxxxxxxxxxxx`.
+   - Dans l'espace client OVH : **Web Cloud → Noms de domaine →
+     abdelkadersniha.tn → Zone DNS → Ajouter une entrée** :
+     - Type : `TXT`
+     - Sous-domaine : vide (ou `@`)
+     - TTL : par défaut
+     - Valeur : la valeur complète `google-site-verification=…`
+   - Ne supprimez pas les TXT existants (`v=spf1 -all`,
+     `1|www.abdelkadersniha.tn`).
+   - Vérifiez la propagation :
+     `nslookup -type=TXT abdelkadersniha.tn 8.8.8.8`, puis cliquez sur
+     **Vérifier** dans Search Console.
+
+   **Préfixe d'URL + balise meta (plus simple si le TXT est introuvable)**
+
+   - Choisissez la méthode **Balise HTML**, copiez la ligne
+     `<meta name="google-site-verification" content="…">` dans
+     `src/index.html`, à l'emplacement
+     `<!-- Vérification des moteurs de recherche -->`.
+   - Commit, push, puis redéploiement Jenkins.
+   - Vérifiez en ligne :
+     `curl -s https://www.abdelkadersniha.tn/ | grep google-site-verification`
+   - Cliquez sur **Vérifier**.
 4. Allez dans **Sitemaps**, ajoutez :
    `https://www.abdelkadersniha.tn/sitemap.xml`, puis **Envoyer**.
+
+   > Avec une propriété de type **Domaine**, Search Console refuse
+   > `sitemap.xml` seul (« Adresse de sitemap incorrecte »). Saisissez
+   > toujours l'URL complète, avec `https://` et `www`.
 5. Allez dans **Inspection de l'URL** et demandez l'indexation pour :
    - `https://www.abdelkadersniha.tn/`
    - `https://www.abdelkadersniha.tn/projects`
    - `https://www.abdelkadersniha.tn/services`
    - `https://www.abdelkadersniha.tn/cv`
+
+### Nettoyage des anciennes URL indexées
+
+L'ancien site a laissé des URL encore présentes dans l'index Google :
+
+- `https://abdelkadersniha.tn/` et `http://abdelkadersniha.tn/` :
+  redirigées en 301 vers `https://www.abdelkadersniha.tn/`, elles
+  disparaîtront d'elles-mêmes.
+- `/assets/files/*.pdf` : les fichiers n'existent plus, mais le
+  fallback SPA renvoie `index.html` en 200, ce qui produit un
+  **soft 404**. Ajoutez dans nginx, avant `location /` :
+
+```nginx
+    # Anciens fichiers du site précédent : redirection vers le CV
+    location ^~ /assets/ {
+        return 301 /cv;
+    }
+```
+
+Puis :
+
+```bash
+sudo nginx -t && sudo systemctl reload nginx
+curl -sI https://www.abdelkadersniha.tn/assets/files/CVFr.pdf | head -n 3
+# Attendu : HTTP/1.1 301 + Location: /cv
+```
+
+Ne bloquez pas `/assets/` dans `robots.txt` : Google doit pouvoir voir
+la redirection pour retirer les anciennes URL. En cas d'urgence, utilisez
+**Suppressions → Suppression temporaire** dans Search Console.
 
 L'indexation prend généralement de **quelques jours à quelques semaines**.
 Une recherche `site:abdelkadersniha.tn` permet de vérifier les pages

@@ -1,8 +1,10 @@
 import {
   Component,
   computed,
+  effect,
   inject,
-  signal
+  signal,
+  untracked
 } from '@angular/core';
 
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -32,6 +34,7 @@ import {
   ProjectPublic
 } from '../../../../core/models/project.model';
 
+import { LanguageService } from '../../../../core/services/language.service';
 import { ProjectService } from '../../../../core/services/project.service';
 
 import { SeoService } from '../../../../core/seo/seo.service';
@@ -378,6 +381,7 @@ export class ProjectDetailComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly sanitizer = inject(DomSanitizer);
   private readonly seo = inject(SeoService);
+  private readonly language = inject(LanguageService);
 
   readonly project = signal<ProjectPublic | null>(null);
   readonly loading = signal(true);
@@ -385,6 +389,8 @@ export class ProjectDetailComponent {
   readonly notFound = signal(false);
 
   readonly activeImage = signal(0);
+
+  private readonly slug = signal<string | null>(null);
 
   readonly images = computed(() =>
     resolveMediaUrls(this.project()?.images)
@@ -413,16 +419,29 @@ export class ProjectDetailComponent {
       .pipe(takeUntilDestroyed())
       .subscribe(params => {
         const slug = params.get('slug');
+        this.slug.set(slug);
 
         if (!slug) {
+          this.project.set(null);
           this.loading.set(false);
+          this.error.set(false);
           this.notFound.set(true);
           this.seo.setProjectNotFound();
+        }
+      });
+
+    effect(() => {
+      this.language.current();
+      const slug = this.slug();
+
+      untracked(() => {
+        if (!slug) {
           return;
         }
 
         this.load(slug);
       });
+    });
   }
 
   reload(): void {

@@ -1,7 +1,9 @@
 import {
   Component,
+  effect,
   inject,
-  signal
+  signal,
+  untracked
 } from '@angular/core';
 
 import { RouterLink } from '@angular/router';
@@ -12,6 +14,7 @@ import {
   ServiceOfferPublic
 } from '../../../../core/models/service-offer.model';
 
+import { LanguageService } from '../../../../core/services/language.service';
 import {
   ServiceOfferService
 } from '../../../../core/services/service-offer.service';
@@ -191,13 +194,18 @@ export class ServicesComponent {
   private readonly serviceOfferService = inject(
     ServiceOfferService
   );
+  private readonly language = inject(LanguageService);
 
   readonly services = signal<ServiceOfferPublic[]>([]);
   readonly loading = signal(true);
   readonly error = signal(false);
 
   constructor() {
-    this.load();
+    effect(() => {
+      this.language.current();
+
+      untracked(() => this.load());
+    });
   }
 
   load(): void {
