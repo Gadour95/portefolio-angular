@@ -1,5 +1,6 @@
-import {
+﻿import {
   Component,
+  DestroyRef,
   computed,
   effect,
   inject,
@@ -7,37 +8,26 @@ import {
   untracked
 } from '@angular/core';
 
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-
-import {
-  HttpErrorResponse
-} from '@angular/common/http';
-
-import {
-  ActivatedRoute,
-  RouterLink
-} from '@angular/router';
+import { HttpErrorResponse } from '@angular/common/http';
 
 import {
   DomSanitizer,
   SafeResourceUrl
 } from '@angular/platform-browser';
 
+import { ActivatedRoute, RouterLink } from '@angular/router';
+
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+
 import { TranslatePipe } from '@ngx-translate/core';
 
-import {
-  resolveMediaUrl,
-  resolveMediaUrls
-} from '../../../../core/http/media-url';
+import { resolveMediaUrls, resolveMediaUrl } from '../../../../core/http/media-url';
 
-import {
-  ProjectPublic
-} from '../../../../core/models/project.model';
+import { ProjectPublic } from '../../../../core/models/project.model';
 
-import { LanguageService } from '../../../../core/services/language.service';
 import { ProjectService } from '../../../../core/services/project.service';
-
 import { SeoService } from '../../../../core/seo/seo.service';
+import { LanguageService } from '../../../../core/services/language.service';
 
 @Component({
   selector: 'app-project-detail',
@@ -82,7 +72,7 @@ import { SeoService } from '../../../../core/seo/seo.service';
       } @else if (notFound()) {
         <div
           class="rounded-2xl border border-[var(--app-border)]
-                 bg-[var(--app-surface)] p-10 text-center"
+                 bg-[var(--app-surface)] p-8 text-center"
         >
           <i
             class="pi pi-search text-4xl text-[var(--app-text-muted)]"
@@ -99,7 +89,7 @@ import { SeoService } from '../../../../core/seo/seo.service';
 
           <a
             routerLink="/projects"
-            class="mt-6 inline-flex min-h-10 items-center gap-2
+            class="mt-5 inline-flex min-h-10 items-center gap-2
                    rounded-xl bg-[var(--p-primary-color)] px-4 py-2
                    text-sm font-semibold
                    text-[var(--p-primary-inverse-color)]"
@@ -112,7 +102,7 @@ import { SeoService } from '../../../../core/seo/seo.service';
           class="rounded-2xl border border-[var(--app-border)]
                  bg-[var(--app-surface)] p-8 text-center"
         >
-          <p class="text-sm text-[var(--app-text-muted)]">
+          <p class="font-medium text-[var(--app-text-muted)]">
             {{ 'common.loadingError' | translate }}
           </p>
 
@@ -133,90 +123,324 @@ import { SeoService } from '../../../../core/seo/seo.service';
         </div>
       } @else {
         @if (project(); as item) {
-        <article class="space-y-8">
-          <!-- En-tête -->
-          <header class="max-w-3xl">
-            @if (item.featured) {
-              <span
-                class="inline-flex items-center gap-1.5 rounded-full
-                       bg-[var(--p-primary-color)] px-3 py-1
-                       text-[0.65rem] font-bold uppercase tracking-wide
-                       text-[var(--p-primary-inverse-color)]"
+          <article class="space-y-8">
+            <!-- En-tête -->
+            <header class="max-w-3xl">
+              @if (item.featured) {
+                <span
+                  class="inline-flex items-center gap-1.5 rounded-full
+                         bg-[var(--p-primary-color)] px-3 py-1
+                         text-[0.65rem] font-bold uppercase tracking-wide
+                         text-[var(--p-primary-inverse-color)]"
+                >
+                  <i
+                    class="pi pi-star-fill text-[0.6rem]"
+                    aria-hidden="true"
+                  ></i>
+
+                  {{ 'publicPages.projects.featured' | translate }}
+                </span>
+              }
+
+              @if (item.role) {
+                <p
+                  class="mt-4 text-xs font-bold uppercase
+                         tracking-[0.14em]
+                         text-[var(--p-primary-color)]"
+                >
+                  {{ item.role }}
+                </p>
+              }
+
+              <h1
+                class="mt-2 text-3xl font-bold tracking-[-0.04em]
+                       sm:text-4xl"
               >
-                <i
-                  class="pi pi-star-fill text-[0.6rem]"
-                  aria-hidden="true"
-                ></i>
+                {{ item.title }}
+              </h1>
 
-                {{ 'publicPages.projects.featured' | translate }}
-              </span>
-            }
+              @if (descriptionSections().length) {
+                <p class="mt-4 text-base leading-8 text-[var(--app-text-muted)]">
+                  @if (colonPrefix(item.summary); as prefix) {
+                    <strong class="font-semibold text-[var(--app-text)]">{{ prefix }}</strong>{{ colonBody(item.summary) }}
+                  } @else {
+                    {{ item.summary }}
+                  }
+                </p>
+              } @else {
+                <div class="mt-4 space-y-4 text-base leading-8 text-[var(--app-text-muted)]">
+                  @for (block of paragraphBlocks(item.summary || ''); track $index) {
+                    <p class="whitespace-pre-line">
+                      @if (colonPrefix(block); as prefix) {
+                        <strong class="font-semibold text-[var(--app-text)]">{{ prefix }}</strong>{{ colonBody(block) }}
+                      } @else {
+                        {{ block }}
+                      }
+                    </p>
+                  }
+                </div>
+              }
 
-            @if (item.role) {
-              <p
-                class="mt-4 text-xs font-bold uppercase
-                       tracking-[0.14em]
-                       text-[var(--p-primary-color)]"
-              >
-                {{ item.role }}
-              </p>
-            }
+              @if (item.technologies.length) {
+                <div class="mt-5 flex flex-wrap gap-2">
+                  @for (
+                    technology of item.technologies;
+                    track technology.id
+                  ) {
+                    <span
+                      class="inline-flex items-center rounded-full
+                             border border-[var(--app-border)]
+                             bg-[var(--app-surface)] px-3 py-1
+                             text-xs font-semibold"
+                    >
+                      {{ technology.name }}
+                    </span>
+                  }
+                </div>
+              }
 
-            <h1
-              class="mt-2 text-3xl font-bold tracking-[-0.04em]
-                     sm:text-4xl"
-            >
-              {{ item.title }}
-            </h1>
+              @if (item.demoUrl || item.repoUrl) {
+                <div class="mt-6 flex flex-wrap items-center gap-3">
+                  @if (item.demoUrl) {
+                    <a
+                      [href]="item.demoUrl"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex min-h-11 items-center gap-2
+                             rounded-xl bg-[var(--p-primary-color)] px-5
+                             py-3 text-sm font-semibold
+                             text-[var(--p-primary-inverse-color)]
+                             transition
+                             hover:bg-[var(--p-primary-hover-color)]"
+                    >
+                      <i
+                        class="pi pi-external-link text-xs"
+                        aria-hidden="true"
+                      ></i>
 
-            <p class="mt-4 text-base leading-8 text-[var(--app-text-muted)]">
-              {{ item.summary }}
-            </p>
+                      {{ 'publicPages.projects.demo' | translate }}
+                    </a>
+                  }
 
-            @if (item.technologies.length) {
-              <div class="mt-5 flex flex-wrap gap-2">
-                @for (
-                  technology of item.technologies;
-                  track technology.id
-                ) {
-                  <span
-                    class="rounded-full border border-[var(--app-border)]
-                           bg-[var(--app-surface)] px-3 py-1
-                           text-xs font-semibold
-                           text-[var(--app-text-muted)]"
-                  >
-                    {{ technology.name }}
-                  </span>
+                  @if (item.repoUrl) {
+                    <a
+                      [href]="item.repoUrl"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex min-h-11 items-center gap-2
+                             rounded-xl border border-[var(--app-border)]
+                             bg-[var(--app-surface)] px-5 py-3
+                             text-sm font-semibold transition
+                             hover:border-[var(--p-primary-color)]
+                             hover:text-[var(--p-primary-color)]"
+                    >
+                      <i
+                        class="pi pi-github text-xs"
+                        aria-hidden="true"
+                      ></i>
+
+                      {{ 'publicPages.projects.repo' | translate }}
+                    </a>
+                  }
+                </div>
+              }
+            </header>
+
+            <!-- Description détaillée -->
+            @if (descriptionSections().length) {
+              <section class="max-w-4xl space-y-6">
+                @for (section of descriptionSections(); track $index) {
+                  <div class="space-y-3">
+                    @if (section.title?.trim()) {
+                      <h2 class="text-xl font-bold tracking-[-0.02em]">
+                        {{ section.title }}
+                      </h2>
+                    }
+
+                    @if (section.type === 'paragraph') {
+                      <div class="space-y-4 text-base leading-8 text-[var(--app-text-muted)]">
+                        @for (block of paragraphBlocks(section.content); track $index) {
+                          <p class="whitespace-pre-line">
+                      @if (colonPrefix(block); as prefix) {
+                        <strong class="font-semibold text-[var(--app-text)]">{{ prefix }}</strong>{{ colonBody(block) }}
+                      } @else {
+                        {{ block }}
+                      }
+                    </p>
+                        }
+                      </div>
+                    } @else if (section.type === 'unordered_list') {
+                      <ul class="list-disc space-y-2 ps-6 text-base leading-8 text-[var(--app-text-muted)]">
+                        @for (entry of listItems(section.content); track $index) {
+                          <li class="whitespace-pre-line">
+                            @if (colonPrefix(entry); as prefix) {
+                              <strong class="font-semibold text-[var(--app-text)]">{{ prefix }}</strong>{{ colonBody(entry) }}
+                            } @else {
+                              {{ entry }}
+                            }
+                          </li>
+                        }
+                      </ul>
+                    } @else {
+                      <ol class="list-decimal space-y-2 ps-6 text-base leading-8 text-[var(--app-text-muted)]">
+                        @for (entry of listItems(section.content); track $index) {
+                          <li class="whitespace-pre-line">
+                            @if (colonPrefix(entry); as prefix) {
+                              <strong class="font-semibold text-[var(--app-text)]">{{ prefix }}</strong>{{ colonBody(entry) }}
+                            } @else {
+                              {{ entry }}
+                            }
+                          </li>
+                        }
+                      </ol>
+                    }
+                  </div>
                 }
-              </div>
+              </section>
             }
 
-            @if (item.demoUrl || item.repoUrl) {
-              <div class="mt-6 flex flex-wrap items-center gap-3">
-                @if (item.demoUrl) {
-                  <a
-                    [href]="item.demoUrl"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex min-h-11 items-center gap-2
-                           rounded-xl bg-[var(--p-primary-color)] px-5
-                           py-3 text-sm font-semibold
-                           text-[var(--p-primary-inverse-color)]
-                           transition
-                           hover:bg-[var(--p-primary-hover-color)]"
+﻿            <!-- Galerie -->
+            <section class="space-y-4">
+              <h2 class="text-lg font-semibold">
+                {{ 'publicPages.projects.gallery' | translate }}
+              </h2>
+
+              @if (images().length) {
+                <div class="space-y-3">
+                  <div
+                    class="relative h-72 overflow-hidden rounded-3xl border
+                           border-[var(--app-border)]
+                           bg-[var(--app-surface-muted)]
+                           sm:h-[32rem]"
                   >
-                    <i
-                      class="pi pi-external-link text-xs"
+                    <img
+                      [src]="images()[activeImage()]"
+                      alt=""
                       aria-hidden="true"
-                    ></i>
+                      class="absolute inset-0 h-full w-full scale-110 object-cover blur-2xl opacity-60"
+                      loading="lazy"
+                    />
 
-                    {{ 'publicPages.projects.demo' | translate }}
-                  </a>
-                }
+                    <img
+                      [src]="images()[activeImage()]"
+                      [alt]="item.title"
+                      class="relative z-[1] h-full w-full object-contain"
+                      loading="lazy"
+                    />
 
-                @if (item.repoUrl) {
+                    @if (images().length > 1) {
+                      <button
+                        type="button"
+                        class="absolute left-3 top-1/2 z-[2] inline-flex h-10 w-10 -translate-y-1/2
+                               items-center justify-center rounded-full border border-white/20
+                               bg-black/35 text-white backdrop-blur-sm transition
+                               hover:bg-black/55 focus:outline-none focus-visible:ring-2
+                               focus-visible:ring-white/70"
+                        [attr.aria-label]="'Image précédente'"
+                        (click)="prevImage()"
+                      >
+                        <i class="pi pi-chevron-left text-sm" aria-hidden="true"></i>
+                      </button>
+
+                      <button
+                        type="button"
+                        class="absolute right-3 top-1/2 z-[2] inline-flex h-10 w-10 -translate-y-1/2
+                               items-center justify-center rounded-full border border-white/20
+                               bg-black/35 text-white backdrop-blur-sm transition
+                               hover:bg-black/55 focus:outline-none focus-visible:ring-2
+                               focus-visible:ring-white/70"
+                        [attr.aria-label]="'Image suivante'"
+                        (click)="nextImage()"
+                      >
+                        <i class="pi pi-chevron-right text-sm" aria-hidden="true"></i>
+                      </button>
+
+                      <div class="absolute inset-x-0 bottom-3 z-[2] flex justify-center px-3">
+                        <span class="rounded-full bg-black/45 px-3 py-1 text-xs font-semibold text-white backdrop-blur-sm">
+                          {{ activeImage() + 1 }} / {{ images().length }}
+                        </span>
+                      </div>
+                    }
+                  </div>
+
+                  @if (images().length > 1) {
+                    <div class="flex gap-2 overflow-x-auto pb-1">
+                      @for (image of images(); track $index) {
+                        <button
+                          type="button"
+                          class="relative h-16 w-24 flex-none overflow-hidden rounded-xl border-2
+                                 transition sm:h-20 sm:w-28"
+                          [class.border-[var(--p-primary-color)]]="activeImage() === $index"
+                          [class.border-transparent]="activeImage() !== $index"
+                          [class.opacity-100]="activeImage() === $index"
+                          [class.opacity-70]="activeImage() !== $index"
+                          [attr.aria-label]="'Image ' + ( + 1)"
+                          [attr.aria-current]="activeImage() === $index ? 'true' : null"
+                          (click)="selectImage($index)"
+                        >
+                          <img
+                            [src]="image"
+                            alt=""
+                            aria-hidden="true"
+                            class="h-full w-full object-cover"
+                            loading="lazy"
+                          />
+                        </button>
+                      }
+                    </div>
+                  }
+                </div>
+              } @else {
+                <div
+                  class="flex h-64 items-center justify-center
+                         rounded-3xl border border-[var(--app-border)]
+                         bg-[var(--app-surface-muted)]
+                         text-[var(--app-text-muted)]"
+                >
+                  {{ 'publicPages.projects.noImage' | translate }}
+                </div>
+              }
+            </section>
+
+            <!-- Vidéo -->
+            @if (videoUrl(); as video) {
+              <section class="space-y-4">
+                <h2 class="text-lg font-semibold">
+                  {{ 'publicPages.projects.video' | translate }}
+                </h2>
+
+                @if (youtubeId(); as ytId) {
+                  <div
+                    class="aspect-video w-full overflow-hidden rounded-2xl
+                           border border-[var(--app-border)] bg-black"
+                  >
+                    <iframe
+                      class="h-full w-full"
+                      [src]="youtubeEmbedUrl()"
+                      title="YouTube video player"
+                      frameborder="0"
+                      allow="accelerometer; autoplay; clipboard-write;
+                             encrypted-media; gyroscope; picture-in-picture;
+                             web-share"
+                      referrerpolicy="strict-origin-when-cross-origin"
+                      allowfullscreen
+                    ></iframe>
+                  </div>
+                } @else if (isDirectVideo(video)) {
+                  <div
+                    class="aspect-video w-full overflow-hidden rounded-2xl
+                           border border-[var(--app-border)] bg-black"
+                  >
+                    <video
+                      class="h-full w-full object-contain"
+                      controls
+                      preload="metadata"
+                      [src]="video"
+                    ></video>
+                  </div>
+                } @else {
                   <a
-                    [href]="item.repoUrl"
+                    [href]="video"
                     target="_blank"
                     rel="noopener noreferrer"
                     class="inline-flex min-h-11 items-center gap-2
@@ -227,150 +451,16 @@ import { SeoService } from '../../../../core/seo/seo.service';
                            hover:text-[var(--p-primary-color)]"
                   >
                     <i
-                      class="pi pi-github text-xs"
+                      class="pi pi-play text-xs"
                       aria-hidden="true"
                     ></i>
 
-                    {{ 'publicPages.projects.repo' | translate }}
+                    {{ 'publicPages.projects.watchVideo' | translate }}
                   </a>
                 }
-              </div>
+              </section>
             }
-          </header>
-
-          <!-- Galerie -->
-          <section class="space-y-4">
-            <h2 class="text-lg font-semibold">
-              {{ 'publicPages.projects.gallery' | translate }}
-            </h2>
-
-            @if (images().length) {
-              <div
-                class="relative h-72 overflow-hidden rounded-3xl border
-                       border-[var(--app-border)]
-                       bg-[var(--app-surface-muted)]
-                       sm:h-[32rem]"
-              >
-                <img
-                  [src]="images()[activeImage()]"
-                  alt=""
-                  aria-hidden="true"
-                  class="absolute inset-0 h-full w-full scale-125
-                         object-cover opacity-60 blur-2xl"
-                />
-
-                <img
-                  [src]="images()[activeImage()]"
-                  [alt]="item.title"
-                  class="relative z-10 h-full w-full object-contain"
-                />
-              </div>
-
-              @if (images().length > 1) {
-                <div class="flex flex-wrap gap-3">
-                  @for (image of images(); track $index; let index = $index) {
-                    <button
-                      type="button"
-                      class="h-20 w-28 overflow-hidden rounded-xl border-2
-                             bg-[var(--app-surface-muted)]
-                             transition hover:opacity-90"
-                      [style.borderColor]="
-                        activeImage() === index
-                          ? 'var(--p-primary-color)'
-                          : 'var(--app-border)'
-                      "
-                      [attr.aria-pressed]="activeImage() === index"
-                      (click)="activeImage.set(index)"
-                    >
-                      <img
-                        [src]="image"
-                        [alt]="item.title"
-                        class="h-full w-full object-contain"
-                        loading="lazy"
-                      />
-                    </button>
-                  }
-                </div>
-              }
-            } @else {
-              <div
-                class="flex h-56 items-center justify-center rounded-3xl
-                       border border-dashed border-[var(--app-border)]
-                       bg-[var(--app-surface)]"
-              >
-                <div class="text-center">
-                  <i
-                    class="pi pi-image text-4xl text-[var(--app-text-muted)]"
-                    aria-hidden="true"
-                  ></i>
-
-                  <p class="mt-3 text-sm text-[var(--app-text-muted)]">
-                    {{ 'publicPages.projects.noImage' | translate }}
-                  </p>
-                </div>
-              </div>
-            }
-          </section>
-
-          <!-- Vidéo -->
-          @if (videoUrl(); as video) {
-            <section class="space-y-4">
-              <h2 class="text-lg font-semibold">
-                {{ 'publicPages.projects.video' | translate }}
-              </h2>
-
-              @if (youtubeId(); as ytId) {
-                <div
-                  class="aspect-video w-full overflow-hidden rounded-2xl
-                         border border-[var(--app-border)] bg-black"
-                >
-                  <iframe
-                    class="h-full w-full"
-                    [src]="youtubeEmbedUrl()"
-                    title="YouTube video player"
-                    frameborder="0"
-                    allow="accelerometer; autoplay; clipboard-write;
-                           encrypted-media; gyroscope; picture-in-picture;
-                           web-share"
-                    referrerpolicy="strict-origin-when-cross-origin"
-                    allowfullscreen
-                  ></iframe>
-                </div>
-              } @else if (isDirectVideo(video)) {
-                <div
-                  class="aspect-video w-full overflow-hidden rounded-2xl
-                         border border-[var(--app-border)] bg-black"
-                >
-                  <video
-                    class="h-full w-full object-contain"
-                    controls
-                    preload="metadata"
-                    [src]="video"
-                  ></video>
-                </div>
-              } @else {
-                <a
-                  [href]="video"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex min-h-11 items-center gap-2
-                         rounded-xl border border-[var(--app-border)]
-                         bg-[var(--app-surface)] px-5 py-3
-                         text-sm font-semibold transition
-                         hover:border-[var(--p-primary-color)]
-                         hover:text-[var(--p-primary-color)]"
-                >
-                  <i
-                    class="pi pi-play text-xs"
-                    aria-hidden="true"
-                  ></i>
-
-                  {{ 'publicPages.projects.watchVideo' | translate }}
-                </a>
-              }
-            </section>
-          }
-        </article>
+          </article>
         }
       }
     </div>
@@ -382,6 +472,7 @@ export class ProjectDetailComponent {
   private readonly sanitizer = inject(DomSanitizer);
   private readonly seo = inject(SeoService);
   private readonly language = inject(LanguageService);
+  private readonly destroyRef = inject(DestroyRef);
 
   readonly project = signal<ProjectPublic | null>(null);
   readonly loading = signal(true);
@@ -414,20 +505,18 @@ export class ProjectDetailComponent {
     );
   });
 
+  readonly descriptionSections = computed(() => {
+    const project = this.project();
+    return (project?.descriptionSections ?? []).filter(
+      section => !!section?.content?.trim()
+    );
+  });
+
   constructor() {
     this.route.paramMap
-      .pipe(takeUntilDestroyed())
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe(params => {
-        const slug = params.get('slug');
-        this.slug.set(slug);
-
-        if (!slug) {
-          this.project.set(null);
-          this.loading.set(false);
-          this.error.set(false);
-          this.notFound.set(true);
-          this.seo.setProjectNotFound();
-        }
+        this.slug.set(params.get('slug'));
       });
 
     effect(() => {
@@ -435,25 +524,68 @@ export class ProjectDetailComponent {
       const slug = this.slug();
 
       untracked(() => {
-        if (!slug) {
-          return;
+        if (slug) {
+          this.load(slug);
         }
-
-        this.load(slug);
       });
     });
   }
 
   reload(): void {
-    const slug = this.route.snapshot.paramMap.get('slug');
+    const slug = this.slug();
 
     if (slug) {
       this.load(slug);
     }
   }
 
+  prevImage(): void {
+    const total = this.images().length;
+    if (total < 2) return;
+    this.activeImage.update(i => (i - 1 + total) % total);
+  }
+
+  nextImage(): void {
+    const total = this.images().length;
+    if (total < 2) return;
+    this.activeImage.update(i => (i + 1) % total);
+  }
+
+  selectImage(index: number): void {
+    this.activeImage.set(index);
+  }
+
+  colonPrefix(text: string): string | null {
+    const idx = (text ?? '').indexOf(':');
+    if (idx <= 0) return null;
+    return text.slice(0, idx + 1);
+  }
+
+  colonBody(text: string): string {
+    const value = text ?? '';
+    const idx = value.indexOf(':');
+    if (idx <= 0) return value;
+    return value.slice(idx + 1);
+  }
+
   isDirectVideo(url: string): boolean {
     return /\.(mp4|webm|ogg|ogv|mov)(\?.*)?$/i.test(url);
+  }
+
+  paragraphBlocks(content: string): string[] {
+    return content
+      .replace(/\r\n/g, '\n')
+      .split(/\n{2,}/)
+      .map(block => block.trim())
+      .filter(Boolean);
+  }
+
+  listItems(content: string): string[] {
+    return content
+      .replace(/\r\n/g, '\n')
+      .split('\n')
+      .map(item => item.trim())
+      .filter(Boolean);
   }
 
   private extractYoutubeId(
@@ -501,3 +633,7 @@ export class ProjectDetailComponent {
     });
   }
 }
+
+
+
+

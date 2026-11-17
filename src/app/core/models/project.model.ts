@@ -1,10 +1,28 @@
 import { LocalizedText } from './common.model';
 import { Technology } from './technology.model';
 
+export type ProjectDescriptionSectionType =
+  | 'paragraph'
+  | 'ordered_list'
+  | 'unordered_list';
+
+export interface ProjectDescriptionSectionAdmin {
+  type: ProjectDescriptionSectionType;
+  title?: LocalizedText | null;
+  content: LocalizedText;
+}
+
+export interface ProjectDescriptionSectionPublic {
+  type: ProjectDescriptionSectionType;
+  title?: string | null;
+  content: string;
+}
+
 export interface ProjectAdminRequest {
   slug: string;
   title: LocalizedText;
   summary: LocalizedText;
+  descriptionSections: ProjectDescriptionSectionAdmin[];
   role: LocalizedText;
   demoUrl: string | null;
   repoUrl: string | null;
@@ -21,6 +39,7 @@ export interface ProjectAdmin {
   slug: string;
   title: LocalizedText;
   summary: LocalizedText;
+  descriptionSections?: ProjectDescriptionSectionAdmin[] | null;
   role: LocalizedText;
   demoUrl: string | null;
   repoUrl: string | null;
@@ -41,6 +60,7 @@ export interface ProjectPublic {
   slug: string;
   title: string;
   summary: string;
+  descriptionSections?: ProjectDescriptionSectionPublic[] | null;
   role: string;
   demoUrl: string | null;
   repoUrl: string | null;

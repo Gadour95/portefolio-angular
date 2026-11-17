@@ -12,6 +12,7 @@ import {
 } from '@angular/common/http';
 
 import {
+  FormArray,
   FormControl,
   FormGroup,
   ReactiveFormsModule,
@@ -50,6 +51,7 @@ import { InputNumberModule } from 'primeng/inputnumber';
 import { InputTextModule } from 'primeng/inputtext';
 import { MessageModule } from 'primeng/message';
 import { MultiSelectModule } from 'primeng/multiselect';
+import { SelectModule } from 'primeng/select';
 import { TextareaModule } from 'primeng/textarea';
 import { TooltipModule } from 'primeng/tooltip';
 
@@ -65,7 +67,9 @@ import {
 
 import {
   ProjectAdmin,
-  ProjectAdminRequest
+  ProjectAdminRequest,
+  ProjectDescriptionSectionAdmin,
+  ProjectDescriptionSectionType
 } from '../../../core/models/project.model';
 
 import {
@@ -97,6 +101,20 @@ interface LanguageOption {
   dir: 'ltr' | 'rtl';
 }
 
+type DescriptionSectionGroup = FormGroup<{
+  type: FormControl<ProjectDescriptionSectionType>;
+  title: FormGroup<{
+    fr: FormControl<string>;
+    en: FormControl<string>;
+    ar: FormControl<string>;
+  }>;
+  content: FormGroup<{
+    fr: FormControl<string>;
+    en: FormControl<string>;
+    ar: FormControl<string>;
+  }>;
+}>;
+
 @Component({
   selector: 'app-admin-project-form',
   standalone: true,
@@ -112,6 +130,7 @@ interface LanguageOption {
     InputTextModule,
     MessageModule,
     MultiSelectModule,
+    SelectModule,
     TextareaModule,
     TooltipModule
   ],
@@ -369,6 +388,12 @@ interface LanguageOption {
                   <span class="text-red-500" aria-hidden="true">*</span>
                 </label>
 
+                @if (field.key === 'summary') {
+                  <p class="mt-1 text-xs app-muted">
+                    {{ 'adminProjects.summaryShortHelp' | translate }}
+                  </p>
+                }
+
                 <div class="mt-3 grid gap-4">
                   @for (lang of languages; track lang.code) {
                     <div>
@@ -442,6 +467,232 @@ interface LanguageOption {
                     </div>
                   }
                 </div>
+              </div>
+            }
+          </div>
+        </p-card>
+
+        <!-- Description détaillée -->
+        <p-card styleClass="rounded-2xl">
+          <div class="space-y-5">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <h2 class="text-base font-bold">
+                  {{ 'adminProjects.descriptionSections' | translate }}
+                </h2>
+
+                <p class="text-xs app-muted mt-0.5 max-w-3xl">
+                  {{ 'adminProjects.descriptionSectionsHelp' | translate }}
+                </p>
+              </div>
+
+              <p-button
+                type="button"
+                icon="pi pi-plus"
+                [label]="'adminProjects.addSection' | translate"
+                severity="secondary"
+                [outlined]="true"
+                size="small"
+                [disabled]="saving()"
+                (onClick)="addSection()"
+              />
+            </div>
+
+            @if (!descriptionSections.length) {
+              <div
+                class="rounded-xl border border-dashed border-[var(--app-border)]
+                       p-6 text-center text-sm app-muted"
+              >
+                {{ 'adminProjects.noDescriptionSections' | translate }}
+              </div>
+            } @else {
+              <div class="space-y-5" formArrayName="descriptionSections">
+                @for (
+                  section of descriptionSections.controls;
+                  track $index;
+                  let i = $index
+                ) {
+                  <div
+                    [formGroupName]="i"
+                    class="rounded-2xl border border-[var(--app-border)]
+                           bg-[var(--app-surface)] p-4 sm:p-5 space-y-5"
+                  >
+                    <div
+                      class="flex flex-wrap items-center justify-between gap-3
+                             border-b border-[var(--app-border)] pb-3"
+                    >
+                      <div class="flex items-center gap-3">
+                        <span
+                          class="inline-flex h-8 min-w-8 items-center justify-center
+                                 rounded-full bg-[var(--app-surface-muted)] px-2
+                                 text-xs font-bold"
+                        >
+                          {{ i + 1 }}
+                        </span>
+
+                        <span class="text-sm font-semibold">
+                          {{ 'adminProjects.section' | translate }} {{ i + 1 }}
+                        </span>
+                      </div>
+
+                      <div class="flex flex-wrap items-center gap-2">
+                        <p-button
+                          type="button"
+                          icon="pi pi-arrow-up"
+                          [text]="true"
+                          [rounded]="true"
+                          severity="secondary"
+                          [disabled]="saving() || i === 0"
+                          [pTooltip]="'adminProjects.moveSectionUp' | translate"
+                          tooltipPosition="top"
+                          (onClick)="moveSectionUp(i)"
+                        />
+
+                        <p-button
+                          type="button"
+                          icon="pi pi-arrow-down"
+                          [text]="true"
+                          [rounded]="true"
+                          severity="secondary"
+                          [disabled]="saving() || i === descriptionSections.length - 1"
+                          [pTooltip]="'adminProjects.moveSectionDown' | translate"
+                          tooltipPosition="top"
+                          (onClick)="moveSectionDown(i)"
+                        />
+
+                        <p-button
+                          type="button"
+                          icon="pi pi-trash"
+                          [text]="true"
+                          [rounded]="true"
+                          severity="danger"
+                          [disabled]="saving()"
+                          [pTooltip]="'adminProjects.removeSection' | translate"
+                          tooltipPosition="top"
+                          (onClick)="removeSection(i)"
+                        />
+                      </div>
+                    </div>
+
+                    <div class="grid gap-4 sm:max-w-sm">
+                      <div>
+                        <label [for]="'section-type-' + i" class="app-label">
+                          {{ 'adminProjects.sectionType' | translate }}
+                        </label>
+
+                        <p-select
+                          [inputId]="'section-type-' + i"
+                          formControlName="type"
+                          [options]="sectionTypeOptions"
+                          optionLabel="label"
+                          optionValue="value"
+                          styleClass="w-full"
+                          appendTo="body"
+                        >
+                          <ng-template pTemplate="selectedItem" let-option>
+                            @if (option) {
+                              <span>{{ option.label | translate }}</span>
+                            }
+                          </ng-template>
+                          <ng-template pTemplate="item" let-option>
+                            <span>{{ option.label | translate }}</span>
+                          </ng-template>
+                        </p-select>
+                      </div>
+                    </div>
+
+                    <div class="rounded-xl bg-[var(--app-surface-muted)] p-4 space-y-3">
+                      <label class="app-label">
+                        {{ 'adminProjects.sectionTitleOptional' | translate }}
+                      </label>
+
+                      <div class="grid gap-4" formGroupName="title">
+                        @for (lang of languages; track lang.code) {
+                          <div>
+                            <label
+                              [for]="'section-title-' + i + '-' + lang.code"
+                              class="mb-1.5 flex items-center gap-2
+                                     text-xs font-semibold app-muted"
+                            >
+                              <span
+                                class="inline-flex min-w-16 items-center
+                                       justify-center rounded-md
+                                       bg-[var(--app-surface)] px-2 py-0.5"
+                              >
+                                {{ lang.label }}
+                              </span>
+
+                              <span class="uppercase tracking-wide">
+                                {{ lang.code }}
+                              </span>
+                            </label>
+
+                            <input
+                              pInputText
+                              [id]="'section-title-' + i + '-' + lang.code"
+                              [formControlName]="lang.code"
+                              class="w-full text-sm"
+                              [dir]="lang.dir"
+                              autocomplete="off"
+                              [readonly]="saving()"
+                            />
+                          </div>
+                        }
+                      </div>
+                    </div>
+
+                    <div class="rounded-xl bg-[var(--app-surface-muted)] p-4 space-y-3">
+                      <div>
+                        <label class="app-label">
+                          {{ 'adminProjects.sectionContent' | translate }}
+                          <span class="text-red-500" aria-hidden="true">*</span>
+                        </label>
+
+                        <p class="mt-1 text-xs app-muted">
+                          {{
+                            (section.controls.type.value === 'paragraph'
+                              ? 'adminProjects.sectionContentHelpParagraph'
+                              : 'adminProjects.sectionContentHelpList') | translate
+                          }}
+                        </p>
+                      </div>
+
+                      <div class="grid gap-4" formGroupName="content">
+                        @for (lang of languages; track lang.code) {
+                          <div>
+                            <label
+                              [for]="'section-content-' + i + '-' + lang.code"
+                              class="mb-1.5 flex items-center gap-2
+                                     text-xs font-semibold app-muted"
+                            >
+                              <span
+                                class="inline-flex min-w-16 items-center
+                                       justify-center rounded-md
+                                       bg-[var(--app-surface)] px-2 py-0.5"
+                              >
+                                {{ lang.label }}
+                              </span>
+
+                              <span class="uppercase tracking-wide">
+                                {{ lang.code }}
+                              </span>
+                            </label>
+
+                            <textarea
+                              pTextarea
+                              [id]="'section-content-' + i + '-' + lang.code"
+                              [formControlName]="lang.code"
+                              [rows]="section.controls.type.value === 'paragraph' ? 5 : 6"
+                              class="w-full text-sm"
+                              [dir]="lang.dir"
+                              [readonly]="saving()"
+                            ></textarea>
+                          </div>
+                        }
+                      </div>
+                    </div>
+                  </div>
+                }
               </div>
             }
           </div>
@@ -941,6 +1192,15 @@ export class ProjectFormComponent implements OnInit {
     }
   ];
 
+  readonly sectionTypeOptions: {
+    label: string;
+    value: ProjectDescriptionSectionType;
+  }[] = [
+    { label: 'adminProjects.typeParagraph', value: 'paragraph' },
+    { label: 'adminProjects.typeUnorderedList', value: 'unordered_list' },
+    { label: 'adminProjects.typeOrderedList', value: 'ordered_list' }
+  ];
+
   readonly form = new FormGroup({
     slug: new FormControl('', {
       nonNullable: true,
@@ -954,6 +1214,7 @@ export class ProjectFormComponent implements OnInit {
     title: this.localizedGroup(255),
     summary: this.localizedGroup(4000),
     role: this.localizedGroup(255),
+    descriptionSections: new FormArray<DescriptionSectionGroup>([]),
 
     demoUrl: new FormControl<string | null>(null, {
       validators: [Validators.maxLength(500)]
@@ -983,6 +1244,10 @@ export class ProjectFormComponent implements OnInit {
       validators: [Validators.min(0)]
     })
   });
+
+  get descriptionSections(): FormArray<DescriptionSectionGroup> {
+    return this.form.controls.descriptionSections;
+  }
 
   readonly videoValue = toSignal(
     this.form.controls.video.valueChanges,
@@ -1075,21 +1340,22 @@ export class ProjectFormComponent implements OnInit {
       )
       .subscribe({
         next: project => {
-          this.form.setValue({
-            slug: project.slug,
-            title: this.toLocalized(project.title),
-            summary: this.toLocalized(project.summary),
-            role: this.toLocalized(project.role),
-            demoUrl: project.demoUrl ?? null,
-            repoUrl: project.repoUrl ?? null,
-            video: project.video ?? project.videoUrl ?? null,
-            technologyIds: project.technologies?.map(t => t.id) ?? [],
-            published: project.published,
-            featured: project.featured,
-            position: project.position ?? 0
-          });
+          this.form.controls.slug.setValue(project.slug);
+          this.form.controls.title.setValue(this.toLocalized(project.title));
+          this.form.controls.summary.setValue(this.toLocalized(project.summary));
+          this.form.controls.role.setValue(this.toLocalized(project.role));
+          this.form.controls.demoUrl.setValue(project.demoUrl ?? null);
+          this.form.controls.repoUrl.setValue(project.repoUrl ?? null);
+          this.form.controls.video.setValue(project.video ?? project.videoUrl ?? null);
+          this.form.controls.technologyIds.setValue(
+            project.technologies?.map(t => t.id) ?? []
+          );
+          this.form.controls.published.setValue(project.published);
+          this.form.controls.featured.setValue(project.featured);
+          this.form.controls.position.setValue(project.position ?? 0);
 
           this.imagesList.set(project.images ?? []);
+          this.setDescriptionSections(project.descriptionSections ?? []);
           this.videoUrlInput.setValue('');
           this.videoUrlError.set(null);
         },
@@ -1394,6 +1660,7 @@ export class ProjectFormComponent implements OnInit {
       title: this.cleanLocalized(values.title),
       summary: this.cleanLocalized(values.summary),
       role: this.cleanLocalized(values.role),
+      descriptionSections: this.cleanDescriptionSections(values.descriptionSections),
       demoUrl: values.demoUrl?.trim() || null,
       repoUrl: values.repoUrl?.trim() || null,
       video: values.video?.trim() || null,
@@ -1439,6 +1706,97 @@ export class ProjectFormComponent implements OnInit {
       });
   }
 
+  addSection(section?: ProjectDescriptionSectionAdmin): void {
+    this.descriptionSections.push(this.createSectionGroup(section));
+    this.form.markAsDirty();
+  }
+
+  removeSection(index: number): void {
+    this.descriptionSections.removeAt(index);
+    this.form.markAsDirty();
+  }
+
+  moveSectionUp(index: number): void {
+    if (index <= 0) {
+      return;
+    }
+
+    const control = this.descriptionSections.at(index);
+    this.descriptionSections.removeAt(index);
+    this.descriptionSections.insert(index - 1, control);
+    this.form.markAsDirty();
+  }
+
+  moveSectionDown(index: number): void {
+    if (index >= this.descriptionSections.length - 1) {
+      return;
+    }
+
+    const control = this.descriptionSections.at(index);
+    this.descriptionSections.removeAt(index);
+    this.descriptionSections.insert(index + 1, control);
+    this.form.markAsDirty();
+  }
+
+  private setDescriptionSections(
+    sections: ProjectDescriptionSectionAdmin[]
+  ): void {
+    this.descriptionSections.clear();
+
+    for (const section of sections ?? []) {
+      this.descriptionSections.push(this.createSectionGroup(section));
+    }
+  }
+
+  private createSectionGroup(
+    section?: ProjectDescriptionSectionAdmin
+  ): DescriptionSectionGroup {
+    return new FormGroup({
+      type: new FormControl<ProjectDescriptionSectionType>(
+        section?.type ?? 'paragraph',
+        {
+          nonNullable: true,
+          validators: [Validators.required]
+        }
+      ),
+      title: this.optionalLocalizedGroup(section?.title ?? null),
+      content: this.localizedGroup(4000, section?.content ?? null)
+    });
+  }
+
+  private optionalLocalizedGroup(value?: LocalizedText | null) {
+    const createControl = (text?: string) =>
+      new FormControl(text ?? '', {
+        nonNullable: true,
+        validators: [Validators.maxLength(255)]
+      });
+
+    return new FormGroup({
+      fr: createControl(value?.fr),
+      en: createControl(value?.en),
+      ar: createControl(value?.ar)
+    });
+  }
+
+  private cleanDescriptionSections(
+    sections: {
+      type: ProjectDescriptionSectionType;
+      title: LocalizedText;
+      content: LocalizedText;
+    }[]
+  ): ProjectDescriptionSectionAdmin[] {
+    return (sections ?? []).map(section => {
+      const title = this.cleanLocalized(section.title);
+      const hasTitle = !!(title.fr || title.en || title.ar);
+
+      return {
+        type: section.type,
+        title: hasTitle ? title : null,
+        content: this.cleanLocalized(section.content)
+      };
+    });
+  }
+
   private reorderImages(from: number, to: number): void {
     const list = [...this.imagesList()];
 
@@ -1472,9 +1830,9 @@ export class ProjectFormComponent implements OnInit {
     return match ? match[1] : null;
   }
 
-  private localizedGroup(maxLength: number) {
-    const createControl = () =>
-      new FormControl('', {
+  private localizedGroup(maxLength: number, value?: LocalizedText | null) {
+    const createControl = (text?: string) =>
+      new FormControl(text ?? '', {
         nonNullable: true,
         validators: [
           Validators.required,
@@ -1484,9 +1842,9 @@ export class ProjectFormComponent implements OnInit {
       });
 
     return new FormGroup({
-      fr: createControl(),
-      en: createControl(),
-      ar: createControl()
+      fr: createControl(value?.fr),
+      en: createControl(value?.en),
+      ar: createControl(value?.ar)
     });
   }
 

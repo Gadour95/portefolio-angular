@@ -115,11 +115,12 @@ export class SeoService {
       this.absoluteUrl(resolveMediaUrl(project.images?.[0])) ??
       DEFAULT_OG_IMAGE;
 
-    const description = this.truncate(
-      project.summary?.replace(/\s+/g, ' ').trim() ||
-        `Projet ${project.title} réalisé par Abdelkader SNIHA.`,
-      158
-    );
+    const descriptionText =
+      this.plainText(project.summary) ||
+      this.sectionsPlainText(project.descriptionSections) ||
+      `Projet ${project.title} réalisé par Abdelkader SNIHA.`;
+
+    const description = this.truncate(descriptionText, 158);
 
     this.apply({
       title: `${project.title} — Projet d'Abdelkader SNIHA`,
@@ -141,7 +142,7 @@ export class SeoService {
           '@type': 'CreativeWork',
           '@id': `${SITE_URL}${path}#project`,
           name: project.title,
-          description: project.summary,
+          description: descriptionText,
           url: `${SITE_URL}${path}`,
           image,
           inLanguage: this.currentLanguage(),
@@ -481,6 +482,20 @@ export class SeoService {
     }
 
     return `${SITE_URL}${value.startsWith('/') ? '' : '/'}${value}`;
+  }
+
+  private plainText(value: string | null | undefined): string {
+    return (value ?? '').replace(/\s+/g, ' ').trim();
+  }
+
+  private sectionsPlainText(
+    sections: ProjectPublic['descriptionSections']
+  ): string {
+    return (sections ?? [])
+      .flatMap(section => [section?.title ?? '', section?.content ?? ''])
+      .map(value => this.plainText(value))
+      .filter(Boolean)
+      .join(' ');
   }
 
   private truncate(value: string, maxLength: number): string {
