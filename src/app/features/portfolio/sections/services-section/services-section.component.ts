@@ -187,7 +187,7 @@ export class ServicesSectionComponent {
   readonly loading = signal(true);
 
   readonly featuredServices = computed(() =>
-    this.services().slice(0, 5)
+    this.services().slice(0, 15)
   );
 
   constructor() {
