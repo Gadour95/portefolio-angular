@@ -142,9 +142,13 @@ type ReviewControlName =
                     <img
                       [src]="image"
                       [alt]="review.fullName"
-                      class="h-12 w-12 shrink-0 rounded-2xl
+                      class="h-12 w-12 shrink-0 select-none rounded-2xl
                              object-cover"
                       loading="lazy"
+                      draggable="false"
+                      (contextmenu)="$event.preventDefault()"
+                      (dragstart)="$event.preventDefault()"
+                      style="-webkit-touch-callout: none;"
                     />
                   } @else {
                     <span
@@ -494,7 +498,11 @@ type ReviewControlName =
                   <img
                     [src]="preview"
                     alt=""
-                    class="h-14 w-14 shrink-0 rounded-2xl object-cover"
+                    class="h-14 w-14 shrink-0 select-none rounded-2xl object-cover"
+                    draggable="false"
+                    (contextmenu)="$event.preventDefault()"
+                    (dragstart)="$event.preventDefault()"
+                    style="-webkit-touch-callout: none;"
                   />
                 } @else {
                   <span

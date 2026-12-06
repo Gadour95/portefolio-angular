@@ -139,12 +139,15 @@ import { LanguageService } from '../../../../core/services/language.service';
                         class="text-xs font-bold uppercase tracking-wide
                                text-[var(--p-primary-color)]"
                       >
-                        {{ formatDate(item.startDate) }} —
+                        @let startDate = formatDate(item.startDate);
+                        @let endDate = formatDate(item.endDate);
+
+                        {{ startDate }}
 
                         @if (item.current) {
-                          {{ 'publicPages.timeline.present' | translate }}
-                        } @else {
-                          {{ formatDate(item.endDate) }}
+                          — {{ 'publicPages.timeline.present' | translate }}
+                        } @else if (endDate && endDate !== startDate) {
+                          — {{ endDate }}
                         }
                       </p>
 
@@ -211,12 +214,15 @@ import { LanguageService } from '../../../../core/services/language.service';
                         class="text-xs font-bold uppercase tracking-wide
                                text-[var(--p-primary-color)]"
                       >
-                        {{ formatDate(item.startDate) }} —
+                        @let startDate = formatDate(item.startDate);
+                        @let endDate = formatDate(item.endDate);
+
+                        {{ startDate }}
 
                         @if (item.current) {
-                          {{ 'publicPages.timeline.present' | translate }}
-                        } @else {
-                          {{ formatDate(item.endDate) }}
+                          — {{ 'publicPages.timeline.present' | translate }}
+                        } @else if (endDate && endDate !== startDate) {
+                          — {{ endDate }}
                         }
                       </p>
 

@@ -221,8 +221,12 @@ type ContactControlName =
                       <img
                         [src]="imageUrl"
                         [alt]="link.text"
-                        class="h-5 w-5 rounded object-contain"
+                        class="h-5 w-5 select-none rounded object-contain"
                         loading="lazy"
+                        draggable="false"
+                        (contextmenu)="$event.preventDefault()"
+                        (dragstart)="$event.preventDefault()"
+                        style="-webkit-touch-callout: none;"
                       />
                     } @else {
                       <i

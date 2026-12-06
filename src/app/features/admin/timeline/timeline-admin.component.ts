@@ -284,7 +284,10 @@ function timelinePeriodValidator(
                   <span class="app-muted">
                     — {{ 'adminTimeline.present' | translate }}
                   </span>
-                } @else if (item.endDate) {
+                } @else if (
+                  item.endDate &&
+                  item.endDate !== item.startDate
+                ) {
                   <span class="app-muted">
                     — {{ item.endDate }}
                   </span>

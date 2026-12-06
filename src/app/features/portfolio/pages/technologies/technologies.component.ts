@@ -116,8 +116,12 @@ import {
                   <img
                     [src]="image"
                     [alt]="technology.name"
-                    class="h-10 w-10 object-contain"
+                    class="h-10 w-10 select-none object-contain"
                     loading="lazy"
+                    draggable="false"
+                    (contextmenu)="$event.preventDefault()"
+                    (dragstart)="$event.preventDefault()"
+                    style="-webkit-touch-callout: none;"
                   />
                 } @else {
                   <span

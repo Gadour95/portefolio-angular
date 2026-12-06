@@ -231,12 +231,15 @@ import { TimelineService } from '../../../../core/services/timeline.service';
                         class="text-xs font-bold uppercase tracking-wide
                                text-[var(--p-primary-color)]"
                       >
-                        {{ formatDate(item.startDate) }} —
+                        @let startDate = formatDate(item.startDate);
+                        @let endDate = formatDate(item.endDate);
+
+                        {{ startDate }}
 
                         @if (item.current) {
-                          {{ 'publicPages.timeline.present' | translate }}
-                        } @else {
-                          {{ formatDate(item.endDate) }}
+                          — {{ 'publicPages.timeline.present' | translate }}
+                        } @else if (endDate && endDate !== startDate) {
+                          — {{ endDate }}
                         }
                       </p>
 
@@ -296,12 +299,15 @@ import { TimelineService } from '../../../../core/services/timeline.service';
                         class="text-xs font-bold uppercase tracking-wide
                                text-[var(--p-primary-color)]"
                       >
-                        {{ formatDate(item.startDate) }} —
+                        @let startDate = formatDate(item.startDate);
+                        @let endDate = formatDate(item.endDate);
+
+                        {{ startDate }}
 
                         @if (item.current) {
-                          {{ 'publicPages.timeline.present' | translate }}
-                        } @else {
-                          {{ formatDate(item.endDate) }}
+                          — {{ 'publicPages.timeline.present' | translate }}
+                        } @else if (endDate && endDate !== startDate) {
+                          — {{ endDate }}
                         }
                       </p>
 

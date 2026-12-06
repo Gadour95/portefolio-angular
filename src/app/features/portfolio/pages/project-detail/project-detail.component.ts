@@ -317,15 +317,23 @@ import { LanguageService } from '../../../../core/services/language.service';
                       [src]="images()[activeImage()]"
                       alt=""
                       aria-hidden="true"
-                      class="absolute inset-0 h-full w-full scale-110 object-cover blur-2xl opacity-60"
+                      class="absolute inset-0 h-full w-full select-none scale-110 object-cover blur-2xl opacity-60"
                       loading="lazy"
+                      draggable="false"
+                      (contextmenu)="$event.preventDefault()"
+                      (dragstart)="$event.preventDefault()"
+                      style="-webkit-touch-callout: none;"
                     />
 
                     <img
                       [src]="images()[activeImage()]"
                       [alt]="item.title"
-                      class="relative z-[1] h-full w-full object-contain"
+                      class="relative z-[1] h-full w-full select-none object-contain"
                       loading="lazy"
+                      draggable="false"
+                      (contextmenu)="$event.preventDefault()"
+                      (dragstart)="$event.preventDefault()"
+                      style="-webkit-touch-callout: none;"
                     />
 
                     @if (images().length > 1) {
@@ -382,8 +390,12 @@ import { LanguageService } from '../../../../core/services/language.service';
                             [src]="image"
                             alt=""
                             aria-hidden="true"
-                            class="h-full w-full object-cover"
+                            class="h-full w-full select-none object-cover"
                             loading="lazy"
+                            draggable="false"
+                            (contextmenu)="$event.preventDefault()"
+                            (dragstart)="$event.preventDefault()"
+                            style="-webkit-touch-callout: none;"
                           />
                         </button>
                       }

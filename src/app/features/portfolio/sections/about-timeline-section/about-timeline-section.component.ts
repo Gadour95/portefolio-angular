@@ -377,16 +377,19 @@ import {
                       ></i>
 
                       <span dir="auto">
-                        {{ formatDate(item.startDate) }}
-                        —
+                        @let startDate = formatDate(item.startDate);
+                        @let endDate = formatDate(item.endDate);
+
+                        {{ startDate }}
 
                         @if (item.current) {
+                          —
                           {{
                             'publicPages.timeline.present'
                               | translate
                           }}
-                        } @else {
-                          {{ formatDate(item.endDate) }}
+                        } @else if (endDate && endDate !== startDate) {
+                          — {{ endDate }}
                         }
                       </span>
 

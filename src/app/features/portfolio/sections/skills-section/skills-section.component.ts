@@ -119,8 +119,12 @@ import {
                       <img
                         [src]="image"
                         [alt]="category.name"
-                        class="h-7 w-7 object-contain"
+                        class="h-7 w-7 select-none object-contain"
                         loading="lazy"
+                        draggable="false"
+                        (contextmenu)="$event.preventDefault()"
+                        (dragstart)="$event.preventDefault()"
+                        style="-webkit-touch-callout: none;"
                       />
                     } @else {
                       <i
@@ -165,8 +169,12 @@ import {
                             <img
                               [src]="image"
                               [alt]="skill.name"
-                              class="h-5 w-5 object-contain"
+                              class="h-5 w-5 select-none object-contain"
                               loading="lazy"
+                              draggable="false"
+                              (contextmenu)="$event.preventDefault()"
+                              (dragstart)="$event.preventDefault()"
+                              style="-webkit-touch-callout: none;"
                             />
                           } @else {
                             <span

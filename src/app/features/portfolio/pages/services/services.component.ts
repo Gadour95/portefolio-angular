@@ -118,16 +118,25 @@ import {
                     [src]="imageUrl"
                     alt=""
                     aria-hidden="true"
-                    class="absolute inset-0 h-full w-full scale-125
-                           object-cover opacity-60 blur-md"
+                    class="absolute inset-0 h-full w-full select-none
+                           scale-125 object-cover opacity-60 blur-md"
                     loading="lazy"
+                    draggable="false"
+                    (contextmenu)="$event.preventDefault()"
+                    (dragstart)="$event.preventDefault()"
+                    style="-webkit-touch-callout: none;"
                   />
 
                   <img
                     [src]="imageUrl"
                     [alt]="service.name"
-                    class="relative z-10 h-full w-full object-contain"
+                    class="relative z-10 h-full w-full select-none
+                           object-contain"
                     loading="lazy"
+                    draggable="false"
+                    (contextmenu)="$event.preventDefault()"
+                    (dragstart)="$event.preventDefault()"
+                    style="-webkit-touch-callout: none;"
                   />
                 </span>
               } @else {

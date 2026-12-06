@@ -60,19 +60,19 @@
       </a>
 
       <a
-        routerLink="/"
-        fragment="contact"
-        class="siw-main-nav-link"
-      >
-        {{ 'nav.contact' | translate }}
-      </a>
-
-      <a
         routerLink="/cv"
         routerLinkActive="siw-main-nav-link-active"
         class="siw-main-nav-link"
       >
         {{ 'nav.cv' | translate }}
+      </a>
+
+      <a
+        routerLink="/"
+        fragment="contact"
+        class="siw-main-nav-link"
+      >
+        {{ 'nav.contact' | translate }}
       </a>
 
       @if (auth.isAdmin()) {
