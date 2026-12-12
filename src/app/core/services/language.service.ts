@@ -13,7 +13,7 @@ export class LanguageService {
   private readonly translate = inject(TranslateService);
   private readonly storageKey = 'siw-language';
 
-  readonly current = signal<AppLanguage>('fr');
+  readonly current = signal<AppLanguage>('en');
 
   async init(): Promise<void> {
     this.translate.addLangs(['fr', 'en', 'ar']);
@@ -23,13 +23,13 @@ export class LanguageService {
     try {
       saved = localStorage.getItem(this.storageKey);
     } catch {
-      // La langue par défaut reste disponible.
+      // Default language remains available.
     }
 
     const language: AppLanguage =
       saved === 'fr' || saved === 'en' || saved === 'ar'
         ? saved
-        : 'fr';
+        : 'en';
 
     await this.setLanguage(language);
   }

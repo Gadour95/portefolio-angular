@@ -142,7 +142,7 @@ export const appConfig: ApplicationConfig = {
     }),
 
     provideTranslateService({
-      fallbackLang: 'fr',
+      fallbackLang: 'en',
 
       loader: provideTranslateHttpLoader({
         prefix: '/i18n/',

@@ -38,7 +38,7 @@ export const SITE_NAME = 'Abdelkader SNIHA';
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/images/og-cover.png`;
 
 const DEFAULT_OG_IMAGE_ALT =
-  'Abdelkader SNIHA — Ingénieur Logiciel Full Stack';
+  'Abdelkader SNIHA — Software Engineer';
 
 const DEFAULT_ROBOTS =
   'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
@@ -118,19 +118,19 @@ export class SeoService {
     const descriptionText =
       this.plainText(project.summary) ||
       this.sectionsPlainText(project.descriptionSections) ||
-      `Projet ${project.title} réalisé par Abdelkader SNIHA.`;
+      `${project.title} — a project by Abdelkader SNIHA, software engineer.`;
 
     const description = this.truncate(descriptionText, 158);
 
     this.apply({
-      title: `${project.title} — Projet d'Abdelkader SNIHA`,
+      title: `${project.title} — Project by Abdelkader SNIHA`,
       description,
       path,
       type: 'article',
       image,
       breadcrumb: [
-        { name: 'Accueil', path: '/' },
-        { name: 'Projets', path: '/projects' },
+        { name: 'Home', path: '/' },
+        { name: 'Projects', path: '/projects' },
         { name: project.title, path }
       ]
     });
@@ -156,8 +156,8 @@ export class SeoService {
           }
         },
         this.buildBreadcrumbSchema([
-          { name: 'Accueil', path: '/' },
-          { name: 'Projets', path: '/projects' },
+          { name: 'Home', path: '/' },
+          { name: 'Projects', path: '/projects' },
           { name: project.title, path }
         ])
       ]
@@ -167,14 +167,14 @@ export class SeoService {
   /** Marque une fiche projet introuvable comme non indexable. */
   setProjectNotFound(): void {
     this.apply({
-      title: 'Projet introuvable — Abdelkader SNIHA',
+      title: 'Project not found — Abdelkader SNIHA',
       description:
-        "Ce projet n'existe pas ou n'est plus disponible sur le portfolio d'Abdelkader SNIHA.",
+        "This project does not exist or is no longer available on Abdelkader SNIHA's portfolio.",
       path: '/projects',
       robots: NOINDEX_ROBOTS,
       breadcrumb: [
-        { name: 'Accueil', path: '/' },
-        { name: 'Projets', path: '/projects' }
+        { name: 'Home', path: '/' },
+        { name: 'Projects', path: '/projects' }
       ]
     });
   }
@@ -214,7 +214,7 @@ export class SeoService {
     });
     this.meta.updateTag({
       property: 'og:locale',
-      content: 'fr_FR'
+      content: 'en_US'
     });
     this.meta.updateTag({
       property: 'og:title',
@@ -332,7 +332,7 @@ export class SeoService {
     const breadcrumbs =
       seo.breadcrumb && seo.breadcrumb.length
         ? seo.breadcrumb
-        : [{ name: 'Accueil', path: '/' }];
+        : [{ name: 'Home', path: '/' }];
 
     const pageType =
       seo.type === 'profile' ? 'ProfilePage' : 'WebPage';
@@ -461,7 +461,7 @@ export class SeoService {
   }
 
   private currentLanguage(): string {
-    return this.document.documentElement.lang || 'fr';
+    return this.document.documentElement.lang || 'en';
   }
 
   private normalizePath(path: string): string {

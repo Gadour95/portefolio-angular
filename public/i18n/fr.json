@@ -934,7 +934,7 @@
   "firstName": "Abdelkader",
   "lastName": "SNIHA",
   "role": "Ingénieur logiciel",
-  "description": "Passionné par la conception de solutions logicielles sécurisées, évolutives et intelligentes. Spécialisé dans le développement Full Stack, les architectures cloud natives, le DevOps et les applications basées sur l’intelligence artificielle.",
-  "focus": "Full Stack, DevOps, Sécurité et Intelligence Artificielle"
+  "description": "Passionné par la conception de solutions logicielles sécurisées, évolutives et intelligentes. Spécialisé dans le développement Full Stack, les architectures cloud natives, le DevSecOps et les applications basées sur l’intelligence artificielle.",
+  "focus": "Full Stack, DevSecOps, Sécurité et Intelligence Artificielle"
 }
 }

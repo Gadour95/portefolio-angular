@@ -25,12 +25,12 @@ export const routes: Routes = [
         data: {
           seo: {
             title:
-              'Abdelkader SNIHA — Ingénieur Logiciel Full Stack | Portfolio',
+              'Abdelkader SNIHA — Software Engineer | Portfolio',
             description:
-              'Portfolio d’Abdelkader SNIHA, ingénieur logiciel full stack à Tunis : projets Angular, Spring Boot, DevOps, cloud et IA, services et CV à télécharger.',
+              'Portfolio of Abdelkader SNIHA, a software engineer based in Tunis: Angular and Spring Boot projects, DevSecOps, cloud and AI, services, and resume.',
             path: '/',
             type: 'profile',
-            breadcrumb: [{ name: 'Accueil', path: '/' }]
+            breadcrumb: [{ name: 'Home', path: '/' }]
           }
         },
 
@@ -47,13 +47,13 @@ export const routes: Routes = [
 
         data: {
           seo: {
-            title: 'Projets & réalisations — Abdelkader SNIHA',
+            title: 'Projects — Abdelkader SNIHA',
             description:
-              'Découvrez les projets et réalisations d’Abdelkader SNIHA : applications web Angular, API Spring Boot, DevOps, cloud et intelligence artificielle.',
+              'Explore projects by Abdelkader SNIHA: Angular web applications, Spring Boot APIs, DevSecOps, cloud, and artificial intelligence.',
             path: '/projects',
             breadcrumb: [
-              { name: 'Accueil', path: '/' },
-              { name: 'Projets', path: '/projects' }
+              { name: 'Home', path: '/' },
+              { name: 'Projects', path: '/projects' }
             ]
           }
         },
@@ -71,14 +71,14 @@ export const routes: Routes = [
 
         data: {
           seo: {
-            title: 'Projet — Abdelkader SNIHA',
+            title: 'Project — Abdelkader SNIHA',
             description:
-              'Projet réalisé par Abdelkader SNIHA, ingénieur logiciel full stack : technologies, rôle et résultats.',
+              'A project by Abdelkader SNIHA, software engineer: technologies, role, and results.',
             path: '/projects',
             type: 'article',
             breadcrumb: [
-              { name: 'Accueil', path: '/' },
-              { name: 'Projets', path: '/projects' }
+              { name: 'Home', path: '/' },
+              { name: 'Projects', path: '/projects' }
             ]
           }
         },
@@ -96,14 +96,14 @@ export const routes: Routes = [
 
         data: {
           seo: {
-            title: 'Parcours — Abdelkader SNIHA',
+            title: 'Experience — Abdelkader SNIHA',
             description:
-              'Parcours professionnel et formation d’Abdelkader SNIHA, ingénieur logiciel full stack.',
+              'Professional experience and education of Abdelkader SNIHA, software engineer.',
             path: '/timeline',
             robots: 'noindex, follow',
             breadcrumb: [
-              { name: 'Accueil', path: '/' },
-              { name: 'Parcours', path: '/timeline' }
+              { name: 'Home', path: '/' },
+              { name: 'Experience', path: '/timeline' }
             ]
           }
         },
@@ -121,14 +121,14 @@ export const routes: Routes = [
 
         data: {
           seo: {
-            title: 'Compétences — Abdelkader SNIHA',
+            title: 'Skills — Abdelkader SNIHA',
             description:
-              'Compétences techniques d’Abdelkader SNIHA : Angular, TypeScript, Spring Boot, DevOps, cloud et intelligence artificielle.',
+              'Technical skills of Abdelkader SNIHA: Angular, TypeScript, Spring Boot, DevSecOps, cloud, and artificial intelligence.',
             path: '/skills',
             robots: 'noindex, follow',
             breadcrumb: [
-              { name: 'Accueil', path: '/' },
-              { name: 'Compétences', path: '/skills' }
+              { name: 'Home', path: '/' },
+              { name: 'Skills', path: '/skills' }
             ]
           }
         },
@@ -148,11 +148,11 @@ export const routes: Routes = [
           seo: {
             title: 'Technologies — Abdelkader SNIHA',
             description:
-              'Technologies et outils utilisés par Abdelkader SNIHA au quotidien.',
+              'Technologies and tools used by Abdelkader SNIHA.',
             path: '/technologies',
             robots: 'noindex, follow',
             breadcrumb: [
-              { name: 'Accueil', path: '/' },
+              { name: 'Home', path: '/' },
               { name: 'Technologies', path: '/technologies' }
             ]
           }
@@ -172,12 +172,12 @@ export const routes: Routes = [
         data: {
           seo: {
             title:
-              'Services de développement web & logiciel — Abdelkader SNIHA',
+              'Web & Software Development Services — Abdelkader SNIHA',
             description:
-              'Services d’Abdelkader SNIHA : développement d’applications web Angular, API et back-end Spring Boot, DevOps, cloud et conseil technique.',
+              'Services by Abdelkader SNIHA: Angular web application development, Spring Boot APIs and back-end, DevSecOps, cloud, and technical consulting.',
             path: '/services',
             breadcrumb: [
-              { name: 'Accueil', path: '/' },
+              { name: 'Home', path: '/' },
               { name: 'Services', path: '/services' }
             ]
           }
@@ -197,13 +197,13 @@ export const routes: Routes = [
         data: {
           seo: {
             title:
-              'CV — Abdelkader SNIHA, ingénieur logiciel full stack',
+              'Resume — Abdelkader SNIHA, Software Engineer',
             description:
-              'Consultez et téléchargez le CV d’Abdelkader SNIHA, ingénieur logiciel full stack : expérience, formation, compétences et coordonnées.',
+              'View and download the resume of Abdelkader SNIHA, software engineer: experience, education, skills, and contact details.',
             path: '/cv',
             breadcrumb: [
-              { name: 'Accueil', path: '/' },
-              { name: 'CV', path: '/cv' }
+              { name: 'Home', path: '/' },
+              { name: 'Resume', path: '/cv' }
             ]
           }
         },
@@ -223,11 +223,11 @@ export const routes: Routes = [
           seo: {
             title: 'Design system — Abdelkader SNIHA',
             description:
-              'Documentation interne du design system du portfolio.',
+              'Internal design system documentation for the portfolio.',
             path: '/design-system',
             robots: 'noindex, nofollow',
             breadcrumb: [
-              { name: 'Accueil', path: '/' },
+              { name: 'Home', path: '/' },
               { name: 'Design system', path: '/design-system' }
             ]
           }
@@ -246,13 +246,13 @@ export const routes: Routes = [
 
         data: {
           seo: {
-            title: 'Accès refusé — Abdelkader SNIHA',
-            description: 'Accès refusé.',
+            title: 'Access denied — Abdelkader SNIHA',
+            description: 'Access denied.',
             path: '/forbidden',
             robots: 'noindex, nofollow',
             breadcrumb: [
-              { name: 'Accueil', path: '/' },
-              { name: 'Accès refusé', path: '/forbidden' }
+              { name: 'Home', path: '/' },
+              { name: 'Access denied', path: '/forbidden' }
             ]
           }
         },
@@ -281,7 +281,7 @@ export const routes: Routes = [
 
       seo: {
         title: 'Administration — Abdelkader SNIHA',
-        description: 'Espace d’administration privé du portfolio.',
+        description: 'Private portfolio administration area.',
         path: '/admin',
         robots: 'noindex, nofollow',
         breadcrumb: [{ name: 'Administration', path: '/admin' }]

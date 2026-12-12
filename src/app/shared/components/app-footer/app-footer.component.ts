@@ -23,7 +23,14 @@ import { TranslatePipe } from '@ngx-translate/core';
           class="footer-logo"
         >
           <span class="logo-icon" aria-hidden="true">
-            <i class="pi pi-code text-lg"></i>
+            <img
+              src="/icons/icon-192.png"
+              alt=""
+              width="40"
+              height="40"
+              class="logo-icon-image"
+              draggable="false"
+            />
           </span>
 
           <span class="text-base font-bold tracking-tight">
@@ -68,10 +75,17 @@ import { TranslatePipe } from '@ngx-translate/core';
       border: 1px solid var(--app-border);
       border-radius: 0.875rem;
       background: var(--app-surface-muted);
-      color: var(--p-primary-color);
+      overflow: hidden;
       transition:
         border-color 180ms ease,
         transform 180ms ease;
+    }
+
+    .logo-icon-image {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .footer-logo:hover .logo-icon {
