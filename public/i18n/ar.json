@@ -206,7 +206,8 @@
     "projects": "المشاريع",
     "moderation": "الإشراف",
     "reviews": "الآراء",
-    "messages": "الرسائل"
+    "messages": "الرسائل",
+    "traffic": "حركة الزيارات"
   },
   "adminPages": {
     "dashboard": {
@@ -252,6 +253,10 @@
     "messages": {
       "title": "الرسائل",
       "subtitle": "عرض رسائل التواصل."
+    },
+    "traffic": {
+      "title": "حركة الزيارات",
+      "subtitle": "تحليل الزيارات والأجهزة وتنزيلات السيرة الذاتية."
     }
   },
   "adminDashboard": {
@@ -929,6 +934,160 @@
     "markedAsReadSuccess": "تم تحديد الرسالة كمقروءة.",
     "markedAsUnreadSuccess": "تم تحديد الرسالة كغير مقروءة.",
     "deletedSuccess": "تم حذف الرسالة بنجاح."
+  },
+  "adminTraffic": {
+    "updatedAt": "آخر تحديث:",
+    "refresh": "تحديث",
+    "allTimeStrip": "منذ البداية: {{visitors}} زائر · {{visits}} زيارة · {{pageViews}} صفحة مشاهدة · {{downloads}} تنزيل للسيرة الذاتية",
+    "dateRange": "الفترة",
+    "apply": "تطبيق",
+    "reset": "إعادة تعيين",
+    "search": "بحث…",
+    "allCountries": "كل البلدان",
+    "allDevices": "كل الأجهزة",
+    "allBrowsers": "كل المتصفحات",
+    "allSystems": "كل أنظمة التشغيل",
+    "allVisitors": "كل الزوار",
+    "allLocales": "كل اللغات",
+    "noData": "لا توجد بيانات متاحة حاليًا.",
+    "success": "تم بنجاح",
+    "error": "خطأ",
+    "charts": {
+      "trendTitle": "اتجاه الزيارات",
+      "trendSubtitle": "الزوار والزيارات والصفحات والتنزيلات خلال الفترة المحددة.",
+      "countriesTitle": "الزوار حسب البلد",
+      "countriesSubtitle": "التوزيع الجغرافي للزوار.",
+      "devicesTitle": "الأجهزة",
+      "devicesSubtitle": "التوزيع حسب نوع الجهاز.",
+      "browsersTitle": "المتصفحات",
+      "browsersSubtitle": "المتصفحات الأكثر استخدامًا.",
+      "systemsTitle": "أنظمة التشغيل",
+      "systemsSubtitle": "الأنظمة الأكثر شيوعًا.",
+      "pagesTitle": "الصفحات الأكثر زيارة",
+      "pagesSubtitle": "ترتيب الصفحات المشاهدة.",
+      "referrersTitle": "مصادر الزيارات",
+      "referrersSubtitle": "أهم المصادر المحيلة.",
+      "series": {
+        "visitors": "الزوار",
+        "visits": "الزيارات",
+        "pageViews": "الصفحات المشاهدة",
+        "downloads": "التنزيلات"
+      }
+    },
+    "tabs": {
+      "visitors": "الزوار",
+      "visits": "الزيارات",
+      "downloads": "تنزيلات السيرة الذاتية"
+    },
+    "kpi": {
+      "visitors": "الزوار",
+      "newVisitors": "زوار جدد",
+      "returningVisitors": "زوار عائدون",
+      "visits": "الزيارات",
+      "pageViews": "الصفحات المشاهدة",
+      "downloads": "تنزيلات السيرة الذاتية",
+      "uniqueDownloaders": "مُنزّلون فريدون",
+      "avgVisits": "زيارات لكل زائر"
+    },
+    "kpiHint": {
+      "visitors": "خلال الفترة المحددة.",
+      "newVisitors": "أول زيارة خلال الفترة.",
+      "returningVisitors": "سبق لهم الزيارة.",
+      "visits": "الجلسات المسجلة.",
+      "pageViews": "إجمالي الصفحات المشاهدة.",
+      "downloads": "تنزيلات السيرة الذاتية.",
+      "uniqueDownloaders": "زوار قاموا بتنزيل السيرة الذاتية.",
+      "avgVisits": "المتوسط لكل زائر."
+    },
+    "visitors": {
+      "visitor": "الزائر",
+      "location": "الموقع",
+      "device": "الجهاز",
+      "browser": "المتصفح",
+      "ip": "عنوان IP",
+      "activity": "النشاط",
+      "lastSeen": "آخر زيارة",
+      "actions": "الإجراءات",
+      "returning": "عائد",
+      "new": "جديد",
+      "view": "عرض التفاصيل",
+      "delete": "حذف",
+      "empty": "لا يوجد زوار",
+      "searchEmpty": "لا يوجد زائر يطابق بحثك.",
+      "emptyHint": "سيظهر الزوار هنا بدءًا من أول زيارة.",
+      "deleteTitle": "حذف الزائر",
+      "deleteQuestion": "هل تريد حذف هذا الزائر وسجله بالكامل (الزيارات والتنزيلات) نهائيًا؟",
+      "cancel": "إلغاء",
+      "deleted": "تم حذف بيانات الزائر.",
+      "activitySummary": "{{sessions}} زيارة · {{pages}} صفحة · {{downloads}} تنزيل"
+    },
+    "visits": {
+      "startedAt": "البداية",
+      "duration": "المدة",
+      "journey": "المسار",
+      "pages": "الصفحات",
+      "location": "الموقع",
+      "device": "الجهاز",
+      "browser": "المتصفح",
+      "firstVisit": "الزيارة الأولى",
+      "empty": "لا توجد زيارات",
+      "searchEmpty": "لا توجد زيارة تطابق بحثك.",
+      "emptyHint": "ستظهر الجلسات هنا.",
+      "pageCount": "{{count}} صفحة"
+    },
+    "downloads": {
+      "occurredAt": "التاريخ",
+      "visitor": "الزائر",
+      "locale": "اللغة",
+      "source": "المصدر",
+      "location": "الموقع",
+      "device": "الجهاز",
+      "ip": "عنوان IP",
+      "anonymous": "مجهول",
+      "viewVisitor": "عرض الزائر",
+      "empty": "لا توجد تنزيلات",
+      "searchEmpty": "لا يوجد تنزيل يطابق بحثك.",
+      "emptyHint": "ستظهر تنزيلات السيرة الذاتية هنا."
+    },
+    "detail": {
+      "title": "تفاصيل الزائر",
+      "firstSeen": "الزيارة الأولى",
+      "lastSeen": "آخر زيارة",
+      "sessions": "الزيارات",
+      "pageViews": "الصفحات المشاهدة",
+      "downloadCount": "التنزيلات",
+      "technical": "معلومات تقنية",
+      "ip": "عنوان IP",
+      "location": "الموقع",
+      "device": "الجهاز",
+      "os": "النظام",
+      "browser": "المتصفح",
+      "language": "اللغة",
+      "timezone": "المنطقة الزمنية",
+      "screen": "الشاشة",
+      "history": "سجل الزيارات",
+      "noSessions": "لا توجد زيارات مسجلة.",
+      "pages": "الصفحات المشاهدة",
+      "noPages": "لا توجد صفحات مسجلة.",
+      "downloads": "تنزيلات السيرة الذاتية",
+      "noDownloads": "لا توجد تنزيلات مسجلة.",
+      "delete": "حذف الزائر",
+      "close": "إغلاق",
+      "error": "تعذر تحميل تفاصيل الزائر."
+    },
+    "units": {
+      "seconds": " ث",
+      "hours": " س",
+      "minutes": " د"
+    },
+    "devices": {
+      "desktop": "كمبيوتر",
+      "mobile": "هاتف ذكي",
+      "tablet": "جهاز لوحي",
+      "bot": "روبوت",
+      "other": "أخرى",
+      "unknown": "غير معروف"
+    }
   },
   "hero": {
   "firstName": "عبد القادر",

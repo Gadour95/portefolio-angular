@@ -5,6 +5,12 @@ export const environment = {
 
   mediaUrl: '/media',
 
+  // Suivi d'audience interne (complémentaire à Google Analytics).
+  tracking: {
+    enabled: true,
+    sessionTimeoutMinutes: 30
+  },
+
   keycloak: {
     url: 'https://auth.abdelkadersniha.tn',
     realm: 'portfolio-abdelkader',

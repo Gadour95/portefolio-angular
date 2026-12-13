@@ -7,6 +7,12 @@ export const environment = {
   // Base des médias servis par le backend (sans slash final).
   mediaUrl: 'http://localhost:8056/media',
 
+  // Suivi d'audience interne (complémentaire à Google Analytics).
+  tracking: {
+    enabled: true,
+    sessionTimeoutMinutes: 30
+  },
+
   keycloak: {
     url: 'http://localhost:8080',
     realm: 'portfolio-abdelkader',

@@ -443,6 +443,17 @@ export const routes: Routes = [
           ).then(component =>
             component.MessagesAdminComponent
           )
+      },
+
+      {
+        path: 'traffic',
+
+        loadComponent: () =>
+          import(
+            './features/admin/traffic/traffic-admin.component'
+          ).then(component =>
+            component.TrafficAdminComponent
+          )
       }
     ]
   },

@@ -1,4 +1,9 @@
-import { Component } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  inject
+} from '@angular/core';
+
 import { RouterOutlet } from '@angular/router';
 
 import {
@@ -8,6 +13,10 @@ import {
 import {
   AppFooterComponent
 } from '../../shared/components/app-footer/app-footer.component';
+
+import {
+  TrackingService
+} from '../../core/services/tracking.service';
 
 @Component({
   selector: 'app-public-layout',
@@ -29,4 +38,10 @@ import {
     </div>
   `
 })
-export class PublicLayoutComponent {}
+export class PublicLayoutComponent implements OnInit {
+  private readonly tracking = inject(TrackingService);
+
+  ngOnInit(): void {
+    this.tracking.start();
+  }
+}

@@ -199,6 +199,16 @@ export class AdminLayoutComponent {
             routerLinkActiveOptions: {
               exact: true
             }
+          },
+
+          {
+            label: this.translate.instant(
+              'adminNav.traffic'
+            ),
+
+            icon: 'pi pi-globe',
+
+            routerLink: '/admin/traffic'
           }
         ]
       },

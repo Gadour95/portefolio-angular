@@ -206,7 +206,8 @@
     "projects": "Projets",
     "moderation": "Modération",
     "reviews": "Avis",
-    "messages": "Messages"
+    "messages": "Messages",
+    "traffic": "Trafic"
   },
   "adminPages": {
     "dashboard": {
@@ -252,6 +253,10 @@
     "messages": {
       "title": "Messages",
       "subtitle": "Consultez les messages de contact."
+    },
+    "traffic": {
+      "title": "Trafic",
+      "subtitle": "Analysez les visites, les appareils et les téléchargements de CV."
     }
   },
   "adminDashboard": {
@@ -929,6 +934,160 @@
     "markedAsReadSuccess": "Le message a été marqué comme lu.",
     "markedAsUnreadSuccess": "Le message a été marqué comme non lu.",
     "deletedSuccess": "Le message a été supprimé avec succès."
+  },
+  "adminTraffic": {
+    "updatedAt": "Dernière mise à jour :",
+    "refresh": "Actualiser",
+    "allTimeStrip": "Depuis le début : {{visitors}} visiteurs · {{visits}} visites · {{pageViews}} pages vues · {{downloads}} téléchargements de CV",
+    "dateRange": "Période",
+    "apply": "Appliquer",
+    "reset": "Réinitialiser",
+    "search": "Rechercher…",
+    "allCountries": "Tous les pays",
+    "allDevices": "Tous les appareils",
+    "allBrowsers": "Tous les navigateurs",
+    "allSystems": "Tous les systèmes",
+    "allVisitors": "Tous les visiteurs",
+    "allLocales": "Toutes les langues",
+    "noData": "Aucune donnée disponible pour le moment.",
+    "success": "Succès",
+    "error": "Erreur",
+    "charts": {
+      "trendTitle": "Tendance des visites",
+      "trendSubtitle": "Visiteurs, visites, pages vues et téléchargements sur la période sélectionnée.",
+      "countriesTitle": "Visiteurs par pays",
+      "countriesSubtitle": "Répartition géographique des visiteurs.",
+      "devicesTitle": "Appareils",
+      "devicesSubtitle": "Répartition par type d’appareil.",
+      "browsersTitle": "Navigateurs",
+      "browsersSubtitle": "Navigateurs les plus utilisés.",
+      "systemsTitle": "Systèmes d’exploitation",
+      "systemsSubtitle": "Systèmes les plus fréquents.",
+      "pagesTitle": "Pages les plus consultées",
+      "pagesSubtitle": "Classement des pages vues.",
+      "referrersTitle": "Sources de trafic",
+      "referrersSubtitle": "Principaux référents.",
+      "series": {
+        "visitors": "Visiteurs",
+        "visits": "Visites",
+        "pageViews": "Pages vues",
+        "downloads": "Téléchargements"
+      }
+    },
+    "tabs": {
+      "visitors": "Visiteurs",
+      "visits": "Visites",
+      "downloads": "Téléchargements de CV"
+    },
+    "kpi": {
+      "visitors": "Visiteurs",
+      "newVisitors": "Nouveaux visiteurs",
+      "returningVisitors": "Visiteurs récurrents",
+      "visits": "Visites",
+      "pageViews": "Pages vues",
+      "downloads": "Téléchargements de CV",
+      "uniqueDownloaders": "Téléchargeurs uniques",
+      "avgVisits": "Visites par visiteur"
+    },
+    "kpiHint": {
+      "visitors": "Sur la période sélectionnée.",
+      "newVisitors": "Première visite sur la période.",
+      "returningVisitors": "Déjà venus auparavant.",
+      "visits": "Sessions enregistrées.",
+      "pageViews": "Pages consultées au total.",
+      "downloads": "Téléchargements du CV.",
+      "uniqueDownloaders": "Visiteurs ayant téléchargé le CV.",
+      "avgVisits": "Moyenne par visiteur."
+    },
+    "visitors": {
+      "visitor": "Visiteur",
+      "location": "Localisation",
+      "device": "Appareil",
+      "browser": "Navigateur",
+      "ip": "Adresse IP",
+      "activity": "Activité",
+      "lastSeen": "Dernière visite",
+      "actions": "Actions",
+      "returning": "Récurrent",
+      "new": "Nouveau",
+      "view": "Voir le détail",
+      "delete": "Supprimer",
+      "empty": "Aucun visiteur",
+      "searchEmpty": "Aucun visiteur ne correspond à votre recherche.",
+      "emptyHint": "Les visiteurs apparaîtront ici dès la première visite.",
+      "deleteTitle": "Supprimer le visiteur",
+      "deleteQuestion": "Supprimer définitivement ce visiteur et tout son historique (visites et téléchargements) ?",
+      "cancel": "Annuler",
+      "deleted": "Les données du visiteur ont été supprimées.",
+      "activitySummary": "{{sessions}} visite(s) · {{pages}} page(s) · {{downloads}} téléchargement(s)"
+    },
+    "visits": {
+      "startedAt": "Début",
+      "duration": "Durée",
+      "journey": "Parcours",
+      "pages": "Pages",
+      "location": "Localisation",
+      "device": "Appareil",
+      "browser": "Navigateur",
+      "firstVisit": "Première visite",
+      "empty": "Aucune visite",
+      "searchEmpty": "Aucune visite ne correspond à votre recherche.",
+      "emptyHint": "Les sessions apparaîtront ici.",
+      "pageCount": "{{count}} page(s)"
+    },
+    "downloads": {
+      "occurredAt": "Date",
+      "visitor": "Visiteur",
+      "locale": "Langue",
+      "source": "Source",
+      "location": "Localisation",
+      "device": "Appareil",
+      "ip": "Adresse IP",
+      "anonymous": "Anonyme",
+      "viewVisitor": "Voir le visiteur",
+      "empty": "Aucun téléchargement",
+      "searchEmpty": "Aucun téléchargement ne correspond à votre recherche.",
+      "emptyHint": "Les téléchargements du CV apparaîtront ici."
+    },
+    "detail": {
+      "title": "Détail du visiteur",
+      "firstSeen": "Première visite",
+      "lastSeen": "Dernière visite",
+      "sessions": "Visites",
+      "pageViews": "Pages vues",
+      "downloadCount": "Téléchargements",
+      "technical": "Informations techniques",
+      "ip": "Adresse IP",
+      "location": "Localisation",
+      "device": "Appareil",
+      "os": "Système",
+      "browser": "Navigateur",
+      "language": "Langue",
+      "timezone": "Fuseau horaire",
+      "screen": "Écran",
+      "history": "Historique des visites",
+      "noSessions": "Aucune visite enregistrée.",
+      "pages": "Pages consultées",
+      "noPages": "Aucune page enregistrée.",
+      "downloads": "Téléchargements du CV",
+      "noDownloads": "Aucun téléchargement enregistré.",
+      "delete": "Supprimer le visiteur",
+      "close": "Fermer",
+      "error": "Impossible de charger le détail du visiteur."
+    },
+    "units": {
+      "seconds": " s",
+      "hours": " h",
+      "minutes": " min"
+    },
+    "devices": {
+      "desktop": "Ordinateur",
+      "mobile": "Smartphone",
+      "tablet": "Tablette",
+      "bot": "Robot",
+      "other": "Autre",
+      "unknown": "Inconnu"
+    }
   },
   "hero": {
   "firstName": "Abdelkader",

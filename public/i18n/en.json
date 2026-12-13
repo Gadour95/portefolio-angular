@@ -206,7 +206,8 @@
     "projects": "Projects",
     "moderation": "Moderation",
     "reviews": "Reviews",
-    "messages": "Messages"
+    "messages": "Messages",
+    "traffic": "Traffic"
   },
   "adminPages": {
     "dashboard": {
@@ -252,6 +253,10 @@
     "messages": {
       "title": "Messages",
       "subtitle": "Read contact messages."
+    },
+    "traffic": {
+      "title": "Traffic",
+      "subtitle": "Analyze visits, devices and CV downloads."
     }
   },
   "adminDashboard": {
@@ -929,6 +934,160 @@
     "markedAsReadSuccess": "The message has been marked as read.",
     "markedAsUnreadSuccess": "The message has been marked as unread.",
     "deletedSuccess": "The message has been deleted successfully."
+  },
+  "adminTraffic": {
+    "updatedAt": "Last updated:",
+    "refresh": "Refresh",
+    "allTimeStrip": "All time: {{visitors}} visitors · {{visits}} visits · {{pageViews}} page views · {{downloads}} CV downloads",
+    "dateRange": "Date range",
+    "apply": "Apply",
+    "reset": "Reset",
+    "search": "Search…",
+    "allCountries": "All countries",
+    "allDevices": "All devices",
+    "allBrowsers": "All browsers",
+    "allSystems": "All systems",
+    "allVisitors": "All visitors",
+    "allLocales": "All languages",
+    "noData": "No data available yet.",
+    "success": "Success",
+    "error": "Error",
+    "charts": {
+      "trendTitle": "Traffic trend",
+      "trendSubtitle": "Visitors, visits, page views and downloads over the selected period.",
+      "countriesTitle": "Visitors by country",
+      "countriesSubtitle": "Geographic distribution of visitors.",
+      "devicesTitle": "Devices",
+      "devicesSubtitle": "Distribution by device type.",
+      "browsersTitle": "Browsers",
+      "browsersSubtitle": "Most used browsers.",
+      "systemsTitle": "Operating systems",
+      "systemsSubtitle": "Most common systems.",
+      "pagesTitle": "Most viewed pages",
+      "pagesSubtitle": "Ranking of viewed pages.",
+      "referrersTitle": "Traffic sources",
+      "referrersSubtitle": "Top referrers.",
+      "series": {
+        "visitors": "Visitors",
+        "visits": "Visits",
+        "pageViews": "Page views",
+        "downloads": "Downloads"
+      }
+    },
+    "tabs": {
+      "visitors": "Visitors",
+      "visits": "Visits",
+      "downloads": "CV downloads"
+    },
+    "kpi": {
+      "visitors": "Visitors",
+      "newVisitors": "New visitors",
+      "returningVisitors": "Returning visitors",
+      "visits": "Visits",
+      "pageViews": "Page views",
+      "downloads": "CV downloads",
+      "uniqueDownloaders": "Unique downloaders",
+      "avgVisits": "Visits per visitor"
+    },
+    "kpiHint": {
+      "visitors": "Over the selected period.",
+      "newVisitors": "First visit within the period.",
+      "returningVisitors": "Visited before.",
+      "visits": "Recorded sessions.",
+      "pageViews": "Total pages viewed.",
+      "downloads": "CV downloads.",
+      "uniqueDownloaders": "Visitors who downloaded the CV.",
+      "avgVisits": "Average per visitor."
+    },
+    "visitors": {
+      "visitor": "Visitor",
+      "location": "Location",
+      "device": "Device",
+      "browser": "Browser",
+      "ip": "IP address",
+      "activity": "Activity",
+      "lastSeen": "Last seen",
+      "actions": "Actions",
+      "returning": "Returning",
+      "new": "New",
+      "view": "View details",
+      "delete": "Delete",
+      "empty": "No visitors",
+      "searchEmpty": "No visitor matches your search.",
+      "emptyHint": "Visitors will appear here after their first visit.",
+      "deleteTitle": "Delete visitor",
+      "deleteQuestion": "Permanently delete this visitor and their entire history (visits and downloads)?",
+      "cancel": "Cancel",
+      "deleted": "The visitor data was deleted.",
+      "activitySummary": "{{sessions}} visit(s) · {{pages}} page(s) · {{downloads}} download(s)"
+    },
+    "visits": {
+      "startedAt": "Started",
+      "duration": "Duration",
+      "journey": "Journey",
+      "pages": "Pages",
+      "location": "Location",
+      "device": "Device",
+      "browser": "Browser",
+      "firstVisit": "First visit",
+      "empty": "No visits",
+      "searchEmpty": "No visit matches your search.",
+      "emptyHint": "Sessions will appear here.",
+      "pageCount": "{{count}} page(s)"
+    },
+    "downloads": {
+      "occurredAt": "Date",
+      "visitor": "Visitor",
+      "locale": "Language",
+      "source": "Source",
+      "location": "Location",
+      "device": "Device",
+      "ip": "IP address",
+      "anonymous": "Anonymous",
+      "viewVisitor": "View visitor",
+      "empty": "No downloads",
+      "searchEmpty": "No download matches your search.",
+      "emptyHint": "CV downloads will appear here."
+    },
+    "detail": {
+      "title": "Visitor details",
+      "firstSeen": "First seen",
+      "lastSeen": "Last seen",
+      "sessions": "Visits",
+      "pageViews": "Page views",
+      "downloadCount": "Downloads",
+      "technical": "Technical information",
+      "ip": "IP address",
+      "location": "Location",
+      "device": "Device",
+      "os": "System",
+      "browser": "Browser",
+      "language": "Language",
+      "timezone": "Time zone",
+      "screen": "Screen",
+      "history": "Visit history",
+      "noSessions": "No visits recorded.",
+      "pages": "Viewed pages",
+      "noPages": "No pages recorded.",
+      "downloads": "CV downloads",
+      "noDownloads": "No downloads recorded.",
+      "delete": "Delete visitor",
+      "close": "Close",
+      "error": "Unable to load the visitor details."
+    },
+    "units": {
+      "seconds": "s",
+      "hours": "h",
+      "minutes": "min"
+    },
+    "devices": {
+      "desktop": "Desktop",
+      "mobile": "Smartphone",
+      "tablet": "Tablet",
+      "bot": "Bot",
+      "other": "Other",
+      "unknown": "Unknown"
+    }
   },
   "hero": {
   "firstName": "Abdelkader",

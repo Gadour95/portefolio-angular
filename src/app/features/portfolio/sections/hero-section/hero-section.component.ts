@@ -371,7 +371,7 @@ export class HeroSectionComponent {
 
     for (const code of preferred) {
       if (cvs.some(cv => cv.locale === code)) {
-        return this.cvService.downloadUrl(code);
+        return this.cvService.downloadUrl(code, 'home-hero');
       }
     }
 
